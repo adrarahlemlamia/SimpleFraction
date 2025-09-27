@@ -1,0 +1,17 @@
+# Dossiers de compilation
+/bin/
+/out/
+
+# Classes compilées
+*.class
+
+# Fichiers temporaires
+*.log
+
+# Configuration IDE (optionnel)
+/*.iml
+/.idea/
+/.vscode/
+/.project
+/.classpath
+/.settings/
