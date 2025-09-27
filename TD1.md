@@ -91,11 +91,49 @@ Quelle syntaxe est utilisée pour ce fichier ?
     ```
     Ajoutez-les aux fichiers ignorés par `git`.
     ```bash
-            git add .idea/ .vscode/ *.iml .project .classpath .settings/
+            git add .gitignore
 
     ```
 1. Configurez l'accès par clé publique/clé privée à la forge (cf. [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)).
-    > Expliquez la procédure de façon synthétique
+    > Générer une paire de clés SSH
+
+ssh-keygen -t ed25519 -C "adrarahlemlamia@gmail.com"
+
+
+Crée une clé privée (id_ed25519) à garder secrète
+
+Crée une clé publique (id_ed25519.pub) à ajouter sur GitHub
+
+Démarrer l’agent SSH et ajouter la clé
+
+eval $(ssh-agent -s)   # Git Bash
+ssh-add ~/.ssh/id_ed25519
+
+
+Ajouter la clé publique sur GitHub
+
+cat ~/.ssh/id_ed25519.pub
+
+
+Copier la clé affichée
+
+Sur GitHub : Settings → SSH and GPG keys → New SSH key
+
+Coller la clé et donner un nom
+
+Configurer le dépôt local pour utiliser SSH
+
+git remote set-url origin git@github.com:adrarahlemlamia/SimpleFraction.git
+
+
+Tester la connexion SSH
+
+ssh -T git@github.com
+
+
+Réponse attendue :
+
+Hi adrarahlemlamia! You've successfully authenticated, but GitHub does not provide shell access.
 
 ## Partie II (à faire durant le TD) : compléter la classe `Fraction`
 Dans cet partie, vous compléterez les classes `Fraction` et `Main`.
