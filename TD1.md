@@ -146,6 +146,9 @@ Vous respecterez les consignes ci-dessous :
 1. Ajoutez les attributs représentants le numérateur et le dénominateur (nombres entiers).
     ```Java
     // Déclaration des attributs
+            private int numerateur;
+            private int denominateur;
+
     ```
 1. Ajoutez les constructeurs (cf. [Constructor Declarations](https://docs.oracle.com/javase/specs/jls/se19/html/jls-8.html#jls-8.8)) suivants :
     * initialisation avec un numérateur et un dénominateur,
@@ -153,30 +156,91 @@ Vous respecterez les consignes ci-dessous :
     * initialisation sans argument (numérateur égal _0_ et dénominateur égal à _1_),
     ```Java
     // Assertions pour tester les constructeurs (avec toString)
+
+    public Fraction(int numerateur, int denominateur) {
+        this.numerateur = numerateur;
+        this.denominateur = denominateur;
+    }
+
+    public Fraction(int numerateur) {
+        this(numerateur, 1);
+    }
+
+    public Fraction() {
+        this(0, 1);
+    }
     ```
 1. Ajoutez les fractions constantes ZERO (0, 1) et UN (1, 1) (cf. [Constants in Java](https://www.baeldung.com/java-constants-good-practices)),
     ```Java
     // Déclaration des constantes
+
+    public static final Fraction ZERO = new Fraction(0, 1);
+    public static final Fraction UN = new Fraction(1, 1);
     ```
 1. Ajoutez une méthode de consultation du numérateur et du dénominateur (par convention, en Java, une méthode retournant la valeur de l'attribut `anAttribute` est nommée `getAnAttribute`),
     ```Java
     // Définition des getters
+
+    public int getNumerateur() { return numerateur; }
+    public int getDenominateur() { return denominateur; }
+
     ```
 1. Ajoutez une méthode de consultation de la valeur sous la forme d'un nombre en virgule flottante (méthode `doubleValue()`) (cf. [`java.lang.Number`](https://docs.oracle.com/en/java/javase/19/docs/api/java.base/java/lang/Number.html)),
    ```Java
     // Assertions pour tester la conversion
+    @Override
+    public double doubleValue() {
+        return (double) numerateur / denominateur;
+    }
+
+    @Override
+    public float floatValue() { return (float) doubleValue(); }
+
+    @Override
+    public int intValue() { return (int) doubleValue(); }
+
+    @Override
+    public long longValue() { return (long) doubleValue(); }
     ```
 1. Ajoutez une méthode permettant l'addition de deux fractions (la méthode `add` prend en paramètre *une* fraction et *retourne* la somme de la fraction courante et du paramètre),
    ```Java
     // Assertions pour tester l'addition
+
+    public Fraction add(Fraction f) {
+        int n = this.numerateur * f.denominateur + this.denominateur * f.numerateur;
+        int d = this.denominateur * f.denominateur;
+        return new Fraction(n, d);
+    }
+
+
     ```
 1. Ajoutez le test d'égalité entre fractions (deux fractions sont égales si elles représentent la même fraction réduite) (cf. [`java.lang.Object.equals`](https://docs.oracle.com/en/java/javase/19/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object))),
    ```Java
     // Assertions pour tester l'égalité
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Fraction)) return false;
+        Fraction f = (Fraction) obj;
+        return this.numerateur == f.numerateur && this.denominateur == f.denominateur;
+    }
+
     ```
 1. Ajoutez la comparaison de fractions selon l'ordre naturel (cf. [`java.lang.Comparable`](https://docs.oracle.com/en/java/javase/19/docs/api/java.base/java/lang/Comparable.html)).
    ```Java
     // Assertions pour tester la comparaison
+
+    @Override
+    public int compareTo(Fraction f) {
+        return Integer.compare(this.numerateur * f.denominateur, this.denominateur * f.numerateur);
+    }
+
+    // toString
+    @Override
+    public String toString() {
+        return numerateur + "/" + denominateur;
+    }
+}
     ```
 1. Faites hériter votre classe `Fraction` de la classe [`java.lang.Number`](https://docs.oracle.com/en/java/javase/19/docs/api/java.base/java/lang/Number.html) et complétez les méthodes
    ```Java
@@ -193,32 +257,37 @@ Vous pouvez répondre en utilisant le shell de votre choix (*bash*, *Powershell*
 Pour répondre à ces questions, vous devez effectuer les recherches documentaires adéquates (livre, web, …).
 
 1. Quel OS et quel shell de commande utilisez-vous ?
-    > Répondre ici
+    > Windows 10 avec Powershell
 1. Quelle commande permet d'obtenir de l'aide ?
 Donnez un exemple.
     ```bash
-    # Répondre ici
+     Get-Help Get-Process
+
     ```
 1. Donnez la ou les commandes shell permettant de
     1. afficher les fichiers d'un répertoire triés par taille (taille affichée lisiblement)
         ```bash
-        # Répondre ici
+         Get-ChildItem | Sort-Object Length | Format-Table Name,Length
+
         ```
     1. compter le nombre de ligne d'un fichier
         ```bash
-        # Répondre ici
+        (Get-Content .\src\main\java\uvsq\info\m1\Main.java).Count
         ```
     1. afficher les lignes du fichier `Main.java` contenant la chaîne `uneVariable`
         ```bash
-        # Répondre ici
+        Select-String -Path .\src\main\java\**\*.java -Pattern "uneVariable"
+
         ```
     1. afficher récursivement les fichiers `.java` contenant la chaîne `uneVariable`
         ```bash
-        # Répondre ici
+        Select-String -Path .\src\main\java\**\*.java -Pattern "uneVariable" -Recurse
+
         ```
     1. trouver les fichiers (pas les répertoires) nommés `README.md` dans une arborescence de répertoires
         ```bash
-        # Répondre ici
+        Get-ChildItem -Recurse -File -Filter "README.md"
+
         ```
     1. afficher les différences entre deux fichiers textes
         ```bash
@@ -226,13 +295,13 @@ Donnez un exemple.
         ```
 1. Expliquez en une ou deux phrases le rôle de ces commandes et dans quel contexte elles peuvent être utiles pour un développeur.
     * `ssh`
-        > Répondre ici
+        > permet de se connecter de façon sécurisée à une machine distante pour exécuter des commandes
     * `screen`/`tmux`
-        > Répondre ici
+        > permettent d’ouvrir plusieurs sessions dans un même terminal, de détacher et reprendre une session
     * `curl`/[HTTPie](https://httpie.org/)
-        > Répondre ici
+        > outils pour tester des requêtes HTTP depuis le terminal
     * [jq](https://stedolan.github.io/jq/)
-        > Répondre ici
+        > permet de manipuler et filtrer des données au format JSON
 
 ### Découverte de votre *IDE*
 Dans cet exercice, vous expliquerez en quelques phrases comment vous réalisez les actions ci-dessous dans votre IDE.
@@ -240,28 +309,35 @@ Vous pouvez choisir l'IDE/éditeur de texte de votre choix.
 Pour réaliser cette exercice, vous devez bien évidemment vous reporter à la documentations de l'IDE ([IntelliJ IDEA](https://www.jetbrains.com/help/idea/discover-intellij-idea.html#developer-tools), [Visual Studio Code](https://code.visualstudio.com/docs), [Eclipse](https://help.eclipse.org/2020-09/index.jsp), …).
 
 1. Quels IDE ou éditeurs de texte utilisez-vous pour le développement Java ?
-    > Répondre ici
+    > Visual Studio Code
 
     Pour la suite, ne considérez que l'un de vos choix.
 1. Comment vérifier/définir que l'encodage utilisé est *UTF-8* ?
-    > Répondre ici
+    > définir UTF-8 par défaut dans settings.json   :"files.encoding": "utf8"
+
 1. Comment choisir le JDK à utiliser dans un projet ?
-    > Répondre ici
+    > la Palette de commandes (Ctrl+Shift+P).puis  Java: Configure Java Runtime. les JDK installés .
 1. Comment préciser la version Java des sources dans un projet ?
-    > Répondre ici
+    > dans pom.xml :<properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+</properties>
+
 1. Comment ajouter une bibliothèque externe dans un projet ?
-    > Répondre ici
+    > ajoute la dépendance dans pom.xml
 1. Comment reformater un fichier source Java ?
-    > Répondre ici
+    > Shift+Alt+F.
 1. Comment trouver la déclaration d'une variable ou méthode ?
-    > Répondre ici
+    > Clique droit sur le nom → Go to Definition
 1. Comment insérer un bloc de code prédéfini (*snippet*) ?
-    > Répondre ici
+    > Tape le début d’un snippet comme main  et VS Code propose public static void main.
 1. Comment renommer une classe dans l'ensemble du projet ?
-    > Répondre ici
+    > Clique droit sur le nom de la classe → Rename Symbol
 1. Comment exécuter le programme en lui passant un paramètre en ligne de commande ?
-    > Répondre ici
+    > Clique sur settings puis choisis Java et un fichier launch.json est créé ajoute tes arguments :
+
+"args": ["param1", "param2"]
 1. Comment déboguer le programme en visualisant le contenu d'une ou plusieurs variables ?
-    > Répondre ici
+    > Lance le debug (F5).
 1. Quels paramètres ou fonctionnalités vous semblent particulièrement importants/utiles pour le développement Java ?
-    > Répondre ici
+    > Debugger intégré,Refactoring,Gestion des dépendances Maven/Gradle.
